@@ -1,5 +1,6 @@
 [versions]
 elimuContentProvider = "1.4.92"
+elimuModel = "model-2.1.5"
 gradle = "8.9.1"
 jacocoAndroid = "0.2.1"
 junit = "4.13.2"
@@ -13,6 +14,7 @@ lifecycle = "2.9.4"
 
 [libraries]
 elimu-content-provider = { group = "ai.elimu", name = "content-provider", version.ref = "elimuContentProvider" }
+elimu-model = { group = "ai.elimu", name = "model", version.ref = "elimuModel" }
 gradle = { module = "com.android.tools.build:gradle", version.ref = "gradle" }
 jacoco-android = { module = "com.mxalbert.gradle:jacoco-android", version.ref = "jacocoAndroid" }
 androidx-constraint-layout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintLayout" }

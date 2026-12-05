@@ -2,7 +2,7 @@ package ai.elimu.kukariri
 
 import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
-import ai.elimu.kukariri.logic.SpacedRepetitionHelper
+import ai.elimu.model.v2.srs.SpacedRepetitionHelper
 import ai.elimu.model.v2.gson.content.LetterSoundGson
 import android.app.Application
 import android.content.Context
