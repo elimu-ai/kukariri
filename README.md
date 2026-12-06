@@ -2,7 +2,7 @@
 
 Android application which visualizes the Spaced Repetition System (SRS)
 
-![](https://github.com/user-attachments/assets/0f6a799c-9c59-49eb-9534-f000818c4aa2)
+![](https://github.com/user-attachments/assets/ebd172be-785b-450f-948b-1c2a25f99a93)
 
 ## Functionality
 
