@@ -12,34 +12,43 @@ class UnlockHelperTest {
     }
 
     @Test
-    fun getUnlockedIndices_unlocksAtMostThreeUnmastered() {
+    fun getUnlockedIndices_locksEverythingAfterThirdUnmastered() {
         val unlocked = UnlockHelper.getUnlockedIndices(listOf(0f, 0f, 0f, 0f, 0f))
 
         assertEquals(setOf(0, 1, 2), unlocked)
     }
 
     @Test
-    fun getUnlockedIndices_masteredDoNotTakeUpSlots() {
-        // E.g. /e/ is mastered, then /k/, /a/, /h/ are being memorized, and the rest are locked
+    fun getUnlockedIndices_masteredBetweenUnmasteredStayUnlocked() {
+        // E.g. /θ/, /t/ and /æ/ are being memorized, with mastered /ɪ/, /ə/ and /n/ in between
         val unlocked = UnlockHelper.getUnlockedIndices(
-            listOf(1.00f, 0.55f, 0.55f, 0.25f, 0.00f, 0.70f, 0.00f)
+            listOf(0.00f, 0.00f, 1.00f, 1.00f, 1.00f, 0.00f, 1.00f, 1.00f, 0.00f)
         )
 
-        assertEquals(setOf(0, 1, 2, 3), unlocked)
+        assertEquals(setOf(0, 1, 2, 3, 4, 5), unlocked)
     }
 
     @Test
-    fun getUnlockedIndices_masteredAfterLockedItemsStayUnlocked() {
+    fun getUnlockedIndices_masteredAfterThirdUnmasteredAreLocked() {
         val unlocked = UnlockHelper.getUnlockedIndices(
-            listOf(0.10f, 0.10f, 0.10f, 0.10f, 0.90f)
+            listOf(0.10f, 0.10f, 0.10f, 0.90f, 1.00f)
         )
 
-        assertEquals(setOf(0, 1, 2, 4), unlocked)
+        assertEquals(setOf(0, 1, 2), unlocked)
+    }
+
+    @Test
+    fun getUnlockedIndices_fewerThanThreeUnmasteredUnlocksEverything() {
+        val unlocked = UnlockHelper.getUnlockedIndices(
+            listOf(1.00f, 0.10f, 1.00f, 0.10f, 1.00f)
+        )
+
+        assertEquals(setOf(0, 1, 2, 3, 4), unlocked)
     }
 
     @Test
     fun getUnlockedIndices_thresholdIsMastered() {
-        // 80% is mastered, and does not take up a slot
+        // 80% is mastered, so only the 79% items count towards the maximum
         val unlocked = UnlockHelper.getUnlockedIndices(
             listOf(0.80f, 0.79f, 0.79f, 0.79f, 0.79f)
         )
