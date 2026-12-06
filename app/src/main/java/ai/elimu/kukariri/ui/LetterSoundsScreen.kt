@@ -20,10 +20,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
+/** Opacity of the rows of letter-sounds that are still locked. */
+private const val LOCKED_ALPHA = 0.38f
 
 /**
  * The `LETTER_IDENTIFICATION` skill. The surrounding `Scaffold` is provided by [KukaririApp].
@@ -73,7 +77,9 @@ private fun LetterSoundRow(item: LetterSoundItem) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(IntrinsicSize.Min),
+            .height(IntrinsicSize.Min)
+            // Gray out letter-sounds that are not yet unlocked for memorization
+            .alpha(if (item.isUnlocked) 1f else LOCKED_ALPHA),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // "/e/ → e"
@@ -102,7 +108,8 @@ private fun LetterSoundTablePreview() {
                 listOf(
                     LetterSoundItem(1, "e", "e", 120, 0.72f, 4),
                     LetterSoundItem(2, "t", "t", 100, 0.10f, 0),
-                    LetterSoundItem(3, "a", "a", 90, 0.25f, 1)
+                    LetterSoundItem(3, "a", "a", 90, 0.25f, 1),
+                    LetterSoundItem(4, "s", "s", 80, 0.00f, 0, isUnlocked = false)
                 )
             ),
             onRetry = {}

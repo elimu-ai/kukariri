@@ -3,6 +3,7 @@ package ai.elimu.kukariri
 import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
 import ai.elimu.kukariri.logic.SpacedRepetitionHelper
+import ai.elimu.kukariri.logic.UnlockHelper
 import ai.elimu.model.v2.gson.content.LetterSoundGson
 import android.app.Application
 import android.content.Context
@@ -28,7 +29,9 @@ data class LetterSoundItem(
     /** Probability (0.0..1.0) that the student can still recall the letter-sound. */
     val recallProbability: Float,
     /** 0..[MAX_STARS] */
-    val masteryStars: Int
+    val masteryStars: Int,
+    /** `false` if the student should not memorize this letter-sound yet. See [UnlockHelper]. */
+    val isUnlocked: Boolean = true
 )
 
 sealed interface LetterSoundsUiState {
@@ -104,7 +107,15 @@ class LetterSoundsViewModel(application: Application) : AndroidViewModel(applica
                         masteryStars = starsFor(recallProbability)
                     )
                 }
-            if (items.isEmpty()) LetterSoundsUiState.Empty else LetterSoundsUiState.Success(items)
+            val unlockedIndices = UnlockHelper.getUnlockedIndices(items.map { it.recallProbability })
+            val itemsWithUnlockStatus = items.mapIndexed { index, item ->
+                item.copy(isUnlocked = index in unlockedIndices)
+            }
+            if (itemsWithUnlockStatus.isEmpty()) {
+                LetterSoundsUiState.Empty
+            } else {
+                LetterSoundsUiState.Success(itemsWithUnlockStatus)
+            }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to load letter-sounds", e)
             LetterSoundsUiState.Error(e.message ?: e::class.java.simpleName)
