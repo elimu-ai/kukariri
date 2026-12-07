@@ -101,6 +101,7 @@ fun KukaririApp(
                         PhonemicAwarenessScreen(phonemicAwarenessViewModel)
                     LiteracySkill.LETTER_IDENTIFICATION -> LetterSoundsScreen(letterSoundsViewModel)
                     LiteracySkill.FAMILIAR_WORD_READING -> FamiliarWordsScreen(familiarWordsViewModel)
+                    LiteracySkill.ORAL_COUNTING -> OralCountingScreen()
                 }
             }
         }
