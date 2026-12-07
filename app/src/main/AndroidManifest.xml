@@ -10,7 +10,6 @@
     <queries>
         <provider android:authorities="${analyticsApplicationId}.provider.literacy_assessment_event_provider" />
         <provider android:authorities="${analyticsApplicationId}.provider.word_assessment_event_provider" />
-        <provider android:authorities="${analyticsApplicationId}.provider.numeracy_assessment_event_provider" />
         <provider android:authorities="${contentProviderApplicationId}.provider.word_provider" />
     </queries>
 
