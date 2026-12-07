@@ -21,11 +21,17 @@ Select a skill in the navigation drawer to see the student's mastery of it:
 | [`PHONEMIC_AWARENESS`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/PHONEMIC_AWARENESS.md) | Sounds | Literacy assessment events with content type `SOUND` |
 | [`LETTER_IDENTIFICATION`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/LETTER_IDENTIFICATION.md) | Letter-sounds | Letter-sound assessment events |
 | [`FAMILIAR_WORD_READING`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/FAMILIAR_WORD_READING.md) | Words | Word assessment events |
+| [`ORAL_COUNTING`](https://github.com/elimu-ai/wiki/blob/main/numeracy-skills/ORAL_COUNTING.md) | _None yet_ | _None yet_ |
 
 > [!NOTE]
 > The mastery of a sound is only updated by `PHONEMIC_AWARENESS` assessment events that the
 > Analytics app has stored with the sound's ID as content ID and `SOUND` as content type. The
 > Analytics app does not yet store these two fields for `PHONEMIC_AWARENESS` events.
+
+> [!NOTE]
+> `ORAL_COUNTING` is a numeracy skill. Its screen does not show any mastery yet, since that depends
+> on numeracy events from the Analytics app (see
+> [elimu-ai/analytics#498](https://github.com/elimu-ai/analytics/issues/498)).
 
 ### Recall Probability
 
