@@ -8,5 +8,5 @@
     <string name="open_navigation_drawer">เปิดเมนูนำทาง</string>
     <string name="column_word">คำ</string>
     <string name="column_sound">เสียง</string>
-    <string name="oral_counting_not_available">ยังไม่มีข้อมูลความก้าวหน้าการนับเลขปากเปล่า</string>
+    <string name="column_counting">การนับ</string>
 </resources>

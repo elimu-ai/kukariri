@@ -19,6 +19,7 @@ class MainActivity : ComponentActivity() {
     private val phonemicAwarenessViewModel: PhonemicAwarenessViewModel by viewModels()
     private val letterSoundsViewModel: LetterSoundsViewModel by viewModels()
     private val familiarWordsViewModel: FamiliarWordsViewModel by viewModels()
+    private val oralCountingViewModel: OralCountingViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Log.i(TAG, "onCreate")
@@ -35,7 +36,8 @@ class MainActivity : ComponentActivity() {
                 KukaririApp(
                     phonemicAwarenessViewModel,
                     letterSoundsViewModel,
-                    familiarWordsViewModel
+                    familiarWordsViewModel,
+                    oralCountingViewModel
                 )
             }
         }
@@ -49,5 +51,6 @@ class MainActivity : ComponentActivity() {
         phonemicAwarenessViewModel.load()
         letterSoundsViewModel.load()
         familiarWordsViewModel.load()
+        oralCountingViewModel.load()
     }
 }

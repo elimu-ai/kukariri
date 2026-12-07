@@ -8,5 +8,5 @@
     <string name="open_navigation_drawer">नेविगेशन ड्रॉअर खोलें</string>
     <string name="column_word">शब्द</string>
     <string name="column_sound">ध्वनि</string>
-    <string name="oral_counting_not_available">मौखिक गिनती की प्रगति अभी उपलब्ध नहीं है।</string>
+    <string name="column_counting">गिनती</string>
 </resources>
