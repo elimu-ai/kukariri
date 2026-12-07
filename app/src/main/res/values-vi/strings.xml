@@ -4,7 +4,9 @@
     <string name="skill_phonemic_awareness">🎼 Nhận biết âm vị</string>
     <string name="skill_letter_identification">🔡 Nhận diện chữ cái</string>
     <string name="skill_familiar_word_reading">🔤 Đọc từ quen thuộc</string>
+    <string name="skill_oral_counting">🔢 Đếm bằng lời</string>
     <string name="open_navigation_drawer">Mở ngăn điều hướng</string>
     <string name="column_word">Từ</string>
     <string name="column_sound">Âm thanh</string>
+    <string name="oral_counting_not_available">Chưa có tiến độ đếm bằng lời.</string>
 </resources>

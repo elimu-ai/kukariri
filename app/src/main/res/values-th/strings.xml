@@ -4,7 +4,9 @@
     <string name="skill_phonemic_awareness">🎼 การตระหนักรู้หน่วยเสียง</string>
     <string name="skill_letter_identification">🔡 การระบุตัวอักษร</string>
     <string name="skill_familiar_word_reading">🔤 การอ่านคำที่คุ้นเคย</string>
+    <string name="skill_oral_counting">🔢 การนับเลขปากเปล่า</string>
     <string name="open_navigation_drawer">เปิดเมนูนำทาง</string>
     <string name="column_word">คำ</string>
     <string name="column_sound">เสียง</string>
+    <string name="oral_counting_not_available">ยังไม่มีข้อมูลความก้าวหน้าการนับเลขปากเปล่า</string>
 </resources>
