@@ -6,14 +6,19 @@ import ai.elimu.kukariri.OralCountingViewModel
 import ai.elimu.kukariri.PhonemicAwarenessViewModel
 import ai.elimu.kukariri.R
 import ai.elimu.kukariri.Skill
+import ai.elimu.kukariri.SkillCategory
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -59,21 +64,35 @@ fun KukaririApp(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text(
-                    text = stringResource(R.string.app_name) + " 🧠",
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(horizontal = 28.dp, vertical = 24.dp)
-                )
-                Skill.entries.forEach { skill ->
-                    NavigationDrawerItem(
-                        label = { Text(stringResource(skill.labelResId)) },
-                        selected = skill == selectedSkill,
-                        onClick = {
-                            selectedSkill = skill
-                            scope.launch { drawerState.close() }
-                        },
-                        modifier = Modifier.padding(horizontal = 12.dp)
+                // Scrollable, so that all skills can be reached on small screens
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(
+                        text = stringResource(R.string.app_name) + " 🧠",
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(horizontal = 28.dp, vertical = 24.dp)
                     )
+                    SkillCategory.entries.forEach { category ->
+                        if (category != SkillCategory.entries.first()) {
+                            HorizontalDivider(Modifier.padding(horizontal = 28.dp, vertical = 8.dp))
+                        }
+                        Text(
+                            text = stringResource(category.labelResId),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 28.dp, vertical = 12.dp)
+                        )
+                        Skill.entries.filter { it.category == category }.forEach { skill ->
+                            NavigationDrawerItem(
+                                label = { Text(stringResource(skill.labelResId)) },
+                                selected = skill == selectedSkill,
+                                onClick = {
+                                    selectedSkill = skill
+                                    scope.launch { drawerState.close() }
+                                },
+                                modifier = Modifier.padding(horizontal = 12.dp)
+                            )
+                        }
+                    }
                 }
             }
         }

@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Pag-alaala</string>
     <string name="recall_probability_toast">Posibilidad na maalala: %1$d%%</string>
+    <string name="skill_category_literacy">Literasi</string>
+    <string name="skill_category_numeracy">Numerasi</string>
     <string name="skill_phonemic_awareness">🎼 Kamalayang ponemiko</string>
     <string name="skill_letter_identification">🔡 Pagkilala ng titik</string>
     <string name="skill_familiar_word_reading">🔤 Pagbasa ng pamilyar na salita</string>
