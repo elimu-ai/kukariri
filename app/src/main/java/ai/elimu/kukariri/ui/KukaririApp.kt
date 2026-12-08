@@ -3,6 +3,7 @@ package ai.elimu.kukariri.ui
 import ai.elimu.kukariri.FamiliarWordsViewModel
 import ai.elimu.kukariri.LetterSoundsViewModel
 import ai.elimu.kukariri.LiteracySkill
+import ai.elimu.kukariri.OralCountingViewModel
 import ai.elimu.kukariri.PhonemicAwarenessViewModel
 import ai.elimu.kukariri.R
 import androidx.activity.compose.BackHandler
@@ -43,7 +44,8 @@ import kotlinx.coroutines.launch
 fun KukaririApp(
     phonemicAwarenessViewModel: PhonemicAwarenessViewModel,
     letterSoundsViewModel: LetterSoundsViewModel,
-    familiarWordsViewModel: FamiliarWordsViewModel
+    familiarWordsViewModel: FamiliarWordsViewModel,
+    oralCountingViewModel: OralCountingViewModel
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -101,6 +103,7 @@ fun KukaririApp(
                         PhonemicAwarenessScreen(phonemicAwarenessViewModel)
                     LiteracySkill.LETTER_IDENTIFICATION -> LetterSoundsScreen(letterSoundsViewModel)
                     LiteracySkill.FAMILIAR_WORD_READING -> FamiliarWordsScreen(familiarWordsViewModel)
+                    LiteracySkill.ORAL_COUNTING -> OralCountingScreen(oralCountingViewModel)
                 }
             }
         }

@@ -1,0 +1,86 @@
+package ai.elimu.kukariri
+
+import ai.elimu.analytics.utils.EventProviderUtil
+import ai.elimu.kukariri.logic.SpacedRepetitionHelper
+import ai.elimu.model.v2.enums.content.NumeracySkill
+import android.app.Application
+import android.util.Log
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+sealed interface OralCountingUiState {
+    data object Loading : OralCountingUiState
+    data object ProviderNotInstalled : OralCountingUiState
+    data class Error(val message: String) : OralCountingUiState
+    data class Success(val items: List<OralCountingItem>) : OralCountingUiState
+}
+
+class OralCountingViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val _uiState = MutableStateFlow<OralCountingUiState>(OralCountingUiState.Loading)
+    val uiState: StateFlow<OralCountingUiState> = _uiState.asStateFlow()
+
+    private var loadJob: Job? = null
+
+    /**
+     * (Re)loads the masteries. Called from `MainActivity.onStart`, so they are refreshed every
+     * time the student returns to the app.
+     */
+    fun load() {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
+            _uiState.value = OralCountingUiState.Loading
+            _uiState.value = withContext(Dispatchers.IO) { fetchMasteries() }
+        }
+    }
+
+    private fun CoroutineScope.fetchMasteries(): OralCountingUiState {
+        val context = getApplication<Application>()
+
+        context.packageManager.resolveContentProvider(
+            "${BuildConfig.ANALYTICS_APPLICATION_ID}.provider.numeracy_assessment_event_provider", 0
+        ) ?: return OralCountingUiState.ProviderNotInstalled
+
+        return try {
+            val items = oralCountingItems().map { item ->
+                // Stop querying if this load has been replaced by a newer one
+                ensureActive()
+
+                // The events are returned with the most recent ones first, which is what
+                // `SpacedRepetitionHelper` expects
+                val assessmentEventGsons = EventProviderUtil.getNumeracyAssessmentEventGsons(
+                    numeracySkill = NumeracySkill.ORAL_COUNTING,
+                    numberValues = item.numberValues,
+                    context = context,
+                    analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
+                )
+                val recallProbability =
+                    SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons)
+                item.copy(
+                    recallProbability = recallProbability,
+                    masteryStars = starsFor(recallProbability)
+                )
+            }
+            OralCountingUiState.Success(items)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to load oral counting masteries", e)
+            OralCountingUiState.Error(e.message ?: e::class.java.simpleName)
+        }
+    }
+
+    private companion object {
+        const val TAG = "OralCountingViewModel"
+    }
+}
