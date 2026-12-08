@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Memorization</string>
     <string name="recall_probability_toast">Recall probability: %1$d%%</string>
+    <string name="skill_category_literacy">Literacy</string>
+    <string name="skill_category_numeracy">Numeracy</string>
     <string name="skill_phonemic_awareness">🎼 Phonemic awareness</string>
     <string name="skill_letter_identification">🔡 Letter identification</string>
     <string name="skill_familiar_word_reading">🔤 Familiar word reading</string>

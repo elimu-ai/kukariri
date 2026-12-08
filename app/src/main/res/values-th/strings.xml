@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">การจดจำ</string>
     <string name="recall_probability_toast">โอกาสที่จะจำได้: %1$d%%</string>
+    <string name="skill_category_literacy">การอ่านเขียน</string>
+    <string name="skill_category_numeracy">การคิดคำนวณ</string>
     <string name="skill_phonemic_awareness">🎼 การตระหนักรู้หน่วยเสียง</string>
     <string name="skill_letter_identification">🔡 การระบุตัวอักษร</string>
     <string name="skill_familiar_word_reading">🔤 การอ่านคำที่คุ้นเคย</string>

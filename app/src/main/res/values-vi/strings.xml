@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Ghi nhớ</string>
     <string name="recall_probability_toast">Xác suất gợi nhớ: %1$d%%</string>
+    <string name="skill_category_literacy">Đọc viết</string>
+    <string name="skill_category_numeracy">Làm toán</string>
     <string name="skill_phonemic_awareness">🎼 Nhận biết âm vị</string>
     <string name="skill_letter_identification">🔡 Nhận diện chữ cái</string>
     <string name="skill_familiar_word_reading">🔤 Đọc từ quen thuộc</string>
