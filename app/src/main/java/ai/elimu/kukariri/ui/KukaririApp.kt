@@ -2,10 +2,10 @@ package ai.elimu.kukariri.ui
 
 import ai.elimu.kukariri.FamiliarWordsViewModel
 import ai.elimu.kukariri.LetterSoundsViewModel
-import ai.elimu.kukariri.LiteracySkill
 import ai.elimu.kukariri.OralCountingViewModel
 import ai.elimu.kukariri.PhonemicAwarenessViewModel
 import ai.elimu.kukariri.R
+import ai.elimu.kukariri.Skill
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
 /**
- * App shell: a navigation drawer with one entry per [LiteracySkill], and the screen of the
+ * App shell: a navigation drawer with one entry per [Skill], and the screen of the
  * currently selected skill.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -49,7 +49,7 @@ fun KukaririApp(
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    var selectedSkill by rememberSaveable { mutableStateOf(LiteracySkill.LETTER_IDENTIFICATION) }
+    var selectedSkill by rememberSaveable { mutableStateOf(Skill.LETTER_IDENTIFICATION) }
 
     BackHandler(enabled = drawerState.isOpen) {
         scope.launch { drawerState.close() }
@@ -64,7 +64,7 @@ fun KukaririApp(
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(horizontal = 28.dp, vertical = 24.dp)
                 )
-                LiteracySkill.entries.forEach { skill ->
+                Skill.entries.forEach { skill ->
                     NavigationDrawerItem(
                         label = { Text(stringResource(skill.labelResId)) },
                         selected = skill == selectedSkill,
@@ -99,11 +99,11 @@ fun KukaririApp(
                     .padding(innerPadding)
             ) {
                 when (selectedSkill) {
-                    LiteracySkill.PHONEMIC_AWARENESS ->
+                    Skill.PHONEMIC_AWARENESS ->
                         PhonemicAwarenessScreen(phonemicAwarenessViewModel)
-                    LiteracySkill.LETTER_IDENTIFICATION -> LetterSoundsScreen(letterSoundsViewModel)
-                    LiteracySkill.FAMILIAR_WORD_READING -> FamiliarWordsScreen(familiarWordsViewModel)
-                    LiteracySkill.ORAL_COUNTING -> OralCountingScreen(oralCountingViewModel)
+                    Skill.LETTER_IDENTIFICATION -> LetterSoundsScreen(letterSoundsViewModel)
+                    Skill.FAMILIAR_WORD_READING -> FamiliarWordsScreen(familiarWordsViewModel)
+                    Skill.ORAL_COUNTING -> OralCountingScreen(oralCountingViewModel)
                 }
             }
         }
