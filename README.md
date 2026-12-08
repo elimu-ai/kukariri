@@ -27,6 +27,17 @@ Select a skill in the navigation drawer to see the student's mastery of it:
 > Analytics app has stored with the sound's ID as content ID and `SOUND` as content type. The
 > Analytics app does not yet store these two fields for `PHONEMIC_AWARENESS` events.
 
+### Numeracy Skills
+
+| Skill | Items listed | Assessment events |
+| --- | --- | --- |
+| [`ORAL_COUNTING`](https://github.com/elimu-ai/wiki/blob/main/numeracy-skills/ORAL_COUNTING.md) | Counting from 1 to x, where x is 2–20 | Numeracy assessment events with number values `1,2,…,x` |
+
+> [!NOTE]
+> The mastery of a range of numbers is only updated by `ORAL_COUNTING` assessment events that the
+> Analytics app has stored with number values. The Analytics app does not yet store this field when
+> it receives an event.
+
 ### Recall Probability
 
 The recall probability will drop over time. So after a few minutes, you will see the mastery 
