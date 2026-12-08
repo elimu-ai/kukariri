@@ -4,7 +4,9 @@
     <string name="skill_phonemic_awareness">🎼 Phonemic awareness</string>
     <string name="skill_letter_identification">🔡 Letter identification</string>
     <string name="skill_familiar_word_reading">🔤 Familiar word reading</string>
+    <string name="skill_oral_counting">🔢 Oral counting</string>
     <string name="open_navigation_drawer">Open navigation drawer</string>
     <string name="column_word">Word</string>
     <string name="column_sound">Sound</string>
+    <string name="column_numbers">Numbers</string>
 </resources>
