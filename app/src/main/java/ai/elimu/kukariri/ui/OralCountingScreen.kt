@@ -1,8 +1,9 @@
 package ai.elimu.kukariri.ui
 
 import ai.elimu.kukariri.OralCountingItem
+import ai.elimu.kukariri.OralCountingUiState
+import ai.elimu.kukariri.OralCountingViewModel
 import ai.elimu.kukariri.R
-import ai.elimu.kukariri.oralCountingItems
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -12,24 +13,45 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /**
  * The `ORAL_COUNTING` skill: lists each range of numbers and the student's mastery of counting it.
  * The surrounding `Scaffold` is provided by [KukaririApp].
  */
 @Composable
-fun OralCountingScreen() {
-    OralCountingTable(oralCountingItems())
+fun OralCountingScreen(viewModel: OralCountingViewModel) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    OralCountingContent(uiState = uiState, onRetry = viewModel::load)
+}
+
+@Composable
+fun OralCountingContent(uiState: OralCountingUiState, onRetry: () -> Unit) {
+    when (uiState) {
+        OralCountingUiState.Loading -> CenteredMessage("Loading...") {
+            CircularProgressIndicator()
+        }
+
+        OralCountingUiState.ProviderNotInstalled ->
+            CenteredMessage("Provider missing", onRetry = onRetry)
+
+        is OralCountingUiState.Error ->
+            CenteredMessage(uiState.message, onRetry = onRetry)
+
+        is OralCountingUiState.Success -> OralCountingTable(uiState.items)
+    }
 }
 
 @Composable
