@@ -19,7 +19,7 @@ Select a skill in the navigation drawer to see the student's mastery of it:
 | Skill | Items listed | Assessment events |
 | --- | --- | --- |
 | [`PHONEMIC_AWARENESS`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/PHONEMIC_AWARENESS.md) | Sounds | Literacy assessment events with content type `SOUND` |
-| [`LETTER_IDENTIFICATION`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/LETTER_IDENTIFICATION.md) | Letter-sounds | Letter-sound assessment events |
+| [`LETTER_IDENTIFICATION`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/LETTER_IDENTIFICATION.md) | Letter-sounds | Literacy assessment events with content type `LETTER_SOUND` |
 | [`FAMILIAR_WORD_READING`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/FAMILIAR_WORD_READING.md) | Words | Literacy assessment events with content type `WORD` |
 
 > [!NOTE]

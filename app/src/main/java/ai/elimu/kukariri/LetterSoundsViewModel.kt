@@ -4,7 +4,8 @@ import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
 import ai.elimu.kukariri.logic.SpacedRepetitionHelper
 import ai.elimu.kukariri.logic.UnlockHelper
-import ai.elimu.model.v2.gson.content.LetterSoundGson
+import ai.elimu.model.v2.enums.analytics.ContentType
+import ai.elimu.model.v2.enums.content.LiteracySkill as ModelLiteracySkill
 import android.app.Application
 import android.content.Context
 import android.util.Log
@@ -129,13 +130,18 @@ class LetterSoundsViewModel(application: Application) : AndroidViewModel(applica
     private fun recallProbabilityFor(letterSoundId: Long, context: Context): Float {
         Log.d(javaClass.name, "recallProbabilityFor, letterSoundId: $letterSoundId")
 
-        val letterSoundGson: LetterSoundGson = LetterSoundGson().apply {
-            id = letterSoundId
-        }
-        val letterSoundAssessmentEventGsons = EventProviderUtil.getLetterSoundAssessmentEventGsonsByLetterSound(letterSoundGson, context, BuildConfig.ANALYTICS_APPLICATION_ID)
-        Log.d(javaClass.name, "letterSoundAssessmentEventGsons.size: ${letterSoundAssessmentEventGsons.size}")
+        // The events are returned with the most recent ones first, which is what
+        // `SpacedRepetitionHelper` expects
+        val assessmentEventGsons = EventProviderUtil.getLiteracyAssessmentEventGsons(
+            literacySkill = ModelLiteracySkill.LETTER_IDENTIFICATION,
+            contentIds = listOf(letterSoundId),
+            contentType = ContentType.LETTER_SOUND,
+            context = context,
+            analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
+        )
+        Log.d(javaClass.name, "assessmentEventGsons.size: ${assessmentEventGsons.size}")
 
-        val recallProbability: Float = SpacedRepetitionHelper.getRecallProbability(letterSoundAssessmentEventGsons)
+        val recallProbability: Float = SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons)
         Log.d(javaClass.name, "recallProbability: ${recallProbability}")
         return recallProbability
     }
