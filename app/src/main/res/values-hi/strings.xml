@@ -1,5 +1,14 @@
 <resources>
     <string name="app_name">याद</string>
-    <string name="easy">😀\nआसान</string>
-    <string name="difficult">🤷\nकठिन</string>
+    <string name="recall_probability_toast">याद रहने की संभावना: %1$d%%</string>
+    <string name="skill_category_literacy">साक्षरता</string>
+    <string name="skill_category_numeracy">संख्या ज्ञान</string>
+    <string name="skill_phonemic_awareness">🎼 ध्वनि जागरूकता</string>
+    <string name="skill_letter_identification">🔡 अक्षर पहचान</string>
+    <string name="skill_familiar_word_reading">🔤 परिचित शब्द पढ़ना</string>
+    <string name="skill_oral_counting">🔢 मौखिक गिनती</string>
+    <string name="open_navigation_drawer">नेविगेशन ड्रॉअर खोलें</string>
+    <string name="column_word">शब्द</string>
+    <string name="column_sound">ध्वनि</string>
+    <string name="column_numbers">संख्याएँ</string>
 </resources>

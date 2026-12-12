@@ -1,5 +1,14 @@
 <resources>
     <string name="app_name">Memorization</string>
-    <string name="easy">😀\neasy</string>
-    <string name="difficult">🤷\ndifficult</string>
+    <string name="recall_probability_toast">Recall probability: %1$d%%</string>
+    <string name="skill_category_literacy">Literacy</string>
+    <string name="skill_category_numeracy">Numeracy</string>
+    <string name="skill_phonemic_awareness">🎼 Phonemic awareness</string>
+    <string name="skill_letter_identification">🔡 Letter identification</string>
+    <string name="skill_familiar_word_reading">🔤 Familiar word reading</string>
+    <string name="skill_oral_counting">🔢 Oral counting</string>
+    <string name="open_navigation_drawer">Open navigation drawer</string>
+    <string name="column_word">Word</string>
+    <string name="column_sound">Sound</string>
+    <string name="column_numbers">Numbers</string>
 </resources>

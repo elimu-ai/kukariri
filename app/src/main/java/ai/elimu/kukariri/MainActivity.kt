@@ -1,39 +1,56 @@
 package ai.elimu.kukariri
 
-import ai.elimu.kukariri.assessment.WordAssessmentActivity
-import android.content.Intent
+import ai.elimu.kukariri.ui.KukaririApp
+import ai.elimu.kukariri.ui.KukaririTheme
 import android.os.Bundle
 import android.util.Log
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import java.util.Locale
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : ComponentActivity() {
 
     companion object {
         private const val TAG = "MainActivity"
     }
 
+    private val phonemicAwarenessViewModel: PhonemicAwarenessViewModel by viewModels()
+    private val letterSoundsViewModel: LetterSoundsViewModel by viewModels()
+    private val familiarWordsViewModel: FamiliarWordsViewModel by viewModels()
+    private val oralCountingViewModel: OralCountingViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         Log.i(TAG, "onCreate")
         super.onCreate(savedInstanceState)
-
-        setContentView(R.layout.activity_main)
 
         val deviceLocale = Locale.getDefault()
         Log.i(TAG, "deviceLocale: $deviceLocale")
         val deviceLanguage = deviceLocale.language
         Log.i(TAG, "deviceLanguage: $deviceLanguage")
+
+        enableEdgeToEdge()
+        setContent {
+            KukaririTheme {
+                KukaririApp(
+                    phonemicAwarenessViewModel,
+                    letterSoundsViewModel,
+                    familiarWordsViewModel,
+                    oralCountingViewModel
+                )
+            }
+        }
     }
 
     override fun onStart() {
         Log.i(TAG, "onStart")
         super.onStart()
 
-        val wordAssessmentActivityIntent = Intent(
-            applicationContext,
-            WordAssessmentActivity::class.java
-        )
-        startActivity(wordAssessmentActivityIntent)
-        finish()
+        // Reload the masteries every time the student returns to the app
+        phonemicAwarenessViewModel.load()
+        letterSoundsViewModel.load()
+        familiarWordsViewModel.load()
+        oralCountingViewModel.load()
     }
 }

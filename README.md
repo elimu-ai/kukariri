@@ -1,21 +1,64 @@
 # Kukariri 🧠
 
-Android application which handles the Spaced Repetition System (SRS)
+Android application which visualizes the Spaced Repetition System (SRS)
 
-![](https://user-images.githubusercontent.com/15718174/81469350-08eeeb00-9217-11ea-87c6-0d2ea093513e.png)
+![](https://github.com/user-attachments/assets/346a5880-3150-4ec2-ad4a-fd27c1c7ca65)
 
 ## Functionality
 
 To test the functionality of this app, first go to one of the other apps/games where the student 
-is learning new words (e.g. the [Vitabu](https://github.com/elimu-ai/vitabu) app), and press a word. 
-Then, [4 minutes](https://github.com/elimu-ai/kukariri/blob/main/app/src/main/java/ai/elimu/kukariri/logic/SpacedRepetitionHelper.kt) after that initial `LearningEvent`, the word will appear here in the Kukariri app for review.
+is being tested for knowledge of a skill, e.g. the [Herufi](https://github.com/elimu-ai/herufi)
+app for learning sound-to-letter correspondences. In the app answer an assessment correctly, and 
+go back to this app. Now, the student's recall probability of that knowledge item will be 
+updated, and its _recall probability_ will appear in the UI in the form of number of stars.
 
-![WordAssessmentActivity](https://github.com/user-attachments/assets/e6c5cf75-13f6-4b8b-9978-3756e52dd0a7)
+### Literacy Skills
+
+Select a skill in the navigation drawer to see the student's mastery of it:
+
+| Skill | Items listed | Assessment events |
+| --- | --- | --- |
+| [`PHONEMIC_AWARENESS`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/PHONEMIC_AWARENESS.md) | Sounds | Literacy assessment events with content type `SOUND` |
+| [`LETTER_IDENTIFICATION`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/LETTER_IDENTIFICATION.md) | Letter-sounds | Letter-sound assessment events |
+| [`FAMILIAR_WORD_READING`](https://github.com/elimu-ai/wiki/blob/main/literacy-skills/FAMILIAR_WORD_READING.md) | Words | Word assessment events |
+
+> [!NOTE]
+> The mastery of a sound is only updated by `PHONEMIC_AWARENESS` assessment events that the
+> Analytics app has stored with the sound's ID as content ID and `SOUND` as content type. The
+> Analytics app does not yet store these two fields for `PHONEMIC_AWARENESS` events.
+
+### Numeracy Skills
+
+| Skill | Items listed | Assessment events |
+| --- | --- | --- |
+| [`ORAL_COUNTING`](https://github.com/elimu-ai/wiki/blob/main/numeracy-skills/ORAL_COUNTING.md) | Counting from 1 to x, where x is 2–20 | Numeracy assessment events with number values `1,2,…,x` |
+
+> [!NOTE]
+> The mastery of a range of numbers is only updated by `ORAL_COUNTING` assessment events that the
+> Analytics app has stored with number values. The Analytics app does not yet store this field when
+> it receives an event.
+
+### Recall Probability
+
+The recall probability will drop over time. So after a few minutes, you will see the mastery 
+drop from ★★★★★ to ★★★★☆, which indicates that the recall probability has dropped below 
+80%. If you want to know the exact value of the recall probability, you can press the row 
+of stars and see the percentage appear in a toast:
+
+![](https://github.com/user-attachments/assets/8905c425-f0a8-4899-944d-9b0c805347cb)
+
+## Spaced Repetition System (SRS)
+
+The definition of mastery above is based on a Spaced Repetition System (SRS) which examines the 
+_assessment events_ of the student, and calculates a recall probability. For implementation details, 
+see [`SpacedRepetitionHelper.kt`](src/main/java/ai/elimu/kukariri/logic/SpacedRepetitionHelper.kt).
 
 ## Installation
 
 > [!IMPORTANT]
-> Note: This app depends on the [elimu.ai Content Provider](https://github.com/elimu-ai/content-provider) to be installed.
+> Note: This app depends on the [elimu.ai Analytics](https://github.com/elimu-ai/analytics) app to be installed.
+> If you want to make changes to the elimu.ai Analytics utility library, see its
+> [testing instructions](https://github.com/elimu-ai/analytics/blob/main/README.md#how-to-test--snapshot-versions-of-the-utils-library).
 
 ## Development 👩🏽‍💻
 
@@ -41,10 +84,6 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 ./gradlew jacocoTestReport
 open app/build/jacoco/jacocoHtml/index.html
 ```
-
-### Content Provider Utils 📦
-
-If you want to make changes to the elimu.ai Content Provider's utility library, see testing instructions at https://github.com/elimu-ai/content-provider/blob/main/README.md#utils-snapshot
 
 ### Gradle Upgrade
 
