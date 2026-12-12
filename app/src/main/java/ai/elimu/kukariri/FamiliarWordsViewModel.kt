@@ -3,6 +3,8 @@ package ai.elimu.kukariri
 import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
 import ai.elimu.kukariri.logic.SpacedRepetitionHelper
+import ai.elimu.model.v2.enums.analytics.ContentType
+import ai.elimu.model.v2.enums.content.LiteracySkill as ModelLiteracySkill
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
@@ -64,28 +66,23 @@ class FamiliarWordsViewModel(application: Application) : AndroidViewModel(applic
         Log.i(TAG, "providerApplicationId: $providerApplicationId")
 
         return try {
-            // Fetch all word assessment events with a single query, and group them by word
-            val wordAssessmentEventGsonsByWordId = EventProviderUtil
-                .getWordAssessmentEventGsons(
-                    context = context,
-                    analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
-                )
-                .groupBy { it.wordId }
-            Log.i(TAG, "wordAssessmentEventGsonsByWordId.size: ${wordAssessmentEventGsonsByWordId.size}")
-
             val items = ContentProviderUtil
                 .getAllWordGsons(
                     context = context,
                     contentProviderApplicationId = providerApplicationId
                 )
-                // Only include the word types that can be assessed (see `WordAssessmentActivity`)
                 .map { wordGson ->
-                    // `SpacedRepetitionHelper` expects the most recent events first
-                    val wordAssessmentEventGsons = wordAssessmentEventGsonsByWordId[wordGson.id]
-                        .orEmpty()
-                        .sortedByDescending { it.timestamp.timeInMillis }
+                    // The events are returned with the most recent ones first, which is what
+                    // `SpacedRepetitionHelper` expects
+                    val assessmentEventGsons = EventProviderUtil.getLiteracyAssessmentEventGsons(
+                        literacySkill = ModelLiteracySkill.FAMILIAR_WORD_READING,
+                        contentIds = listOf(wordGson.id),
+                        contentType = ContentType.WORD,
+                        context = context,
+                        analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
+                    )
                     val recallProbability =
-                        SpacedRepetitionHelper.getRecallProbability(wordAssessmentEventGsons)
+                        SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons)
                     FamiliarWordItem(
                         id = wordGson.id,
                         text = wordGson.text.orEmpty(),
