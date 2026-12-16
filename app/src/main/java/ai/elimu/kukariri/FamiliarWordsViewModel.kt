@@ -2,9 +2,9 @@ package ai.elimu.kukariri
 
 import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
-import ai.elimu.kukariri.logic.SpacedRepetitionHelper
 import ai.elimu.model.v2.enums.analytics.ContentType
-import ai.elimu.model.v2.enums.content.LiteracySkill as ModelLiteracySkill
+import ai.elimu.model.v2.srs.SpacedRepetitionHelper
+import ai.elimu.model.v2.enums.content.LiteracySkill
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Calendar
 
 /** One row in the table: e.g. `cat` with its mastery. */
 data class FamiliarWordItem(
@@ -75,14 +76,14 @@ class FamiliarWordsViewModel(application: Application) : AndroidViewModel(applic
                     // The events are returned with the most recent ones first, which is what
                     // `SpacedRepetitionHelper` expects
                     val assessmentEventGsons = EventProviderUtil.getLiteracyAssessmentEventGsons(
-                        literacySkill = ModelLiteracySkill.FAMILIAR_WORD_READING,
+                        literacySkill = LiteracySkill.FAMILIAR_WORD_READING,
                         contentIds = listOf(wordGson.id),
                         contentType = ContentType.WORD,
                         context = context,
                         analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
                     )
                     val recallProbability =
-                        SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons)
+                        SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, Calendar.getInstance())
                     FamiliarWordItem(
                         id = wordGson.id,
                         text = wordGson.text.orEmpty(),

@@ -2,9 +2,10 @@ package ai.elimu.kukariri
 
 import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
-import ai.elimu.kukariri.logic.SpacedRepetitionHelper
 import ai.elimu.model.v2.enums.analytics.ContentType
+import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.gson.content.LetterSoundGson
+import ai.elimu.model.v2.srs.SpacedRepetitionHelper
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
@@ -19,7 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import ai.elimu.model.v2.enums.content.LiteracySkill as ModelLiteracySkill
+import java.util.Calendar
 
 /** One row in the table: e.g. `/e/` with its mastery. */
 data class SoundItem(
@@ -108,14 +109,14 @@ class PhonemicAwarenessViewModel(application: Application) : AndroidViewModel(ap
                 // The events are returned with the most recent ones first, which is what
                 // `SpacedRepetitionHelper` expects
                 val assessmentEventGsons = EventProviderUtil.getLiteracyAssessmentEventGsons(
-                    literacySkill = ModelLiteracySkill.PHONEMIC_AWARENESS,
+                    literacySkill = LiteracySkill.PHONEMIC_AWARENESS,
                     contentIds = listOf(item.id),
                     contentType = ContentType.SOUND,
                     context = context,
                     analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
                 )
                 val recallProbability =
-                    SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons)
+                    SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, Calendar.getInstance())
                 item.copy(
                     recallProbability = recallProbability,
                     masteryStars = starsFor(recallProbability)
