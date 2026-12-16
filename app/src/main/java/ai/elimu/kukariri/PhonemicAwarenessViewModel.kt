@@ -3,6 +3,7 @@ package ai.elimu.kukariri
 import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
 import ai.elimu.model.v2.enums.analytics.ContentType
+import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.gson.content.LetterSoundGson
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper
 import android.app.Application
@@ -20,7 +21,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Calendar
-import ai.elimu.model.v2.enums.content.LiteracySkill as ModelLiteracySkill
 
 /** One row in the table: e.g. `/e/` with its mastery. */
 data class SoundItem(
@@ -109,7 +109,7 @@ class PhonemicAwarenessViewModel(application: Application) : AndroidViewModel(ap
                 // The events are returned with the most recent ones first, which is what
                 // `SpacedRepetitionHelper` expects
                 val assessmentEventGsons = EventProviderUtil.getLiteracyAssessmentEventGsons(
-                    literacySkill = ModelLiteracySkill.PHONEMIC_AWARENESS,
+                    literacySkill = LiteracySkill.PHONEMIC_AWARENESS,
                     contentIds = listOf(item.id),
                     contentType = ContentType.SOUND,
                     context = context,

@@ -4,7 +4,7 @@ import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
 import ai.elimu.model.v2.enums.analytics.ContentType
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper
-import ai.elimu.model.v2.enums.content.LiteracySkill as ModelLiteracySkill
+import ai.elimu.model.v2.enums.content.LiteracySkill
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
@@ -76,7 +76,7 @@ class FamiliarWordsViewModel(application: Application) : AndroidViewModel(applic
                     // The events are returned with the most recent ones first, which is what
                     // `SpacedRepetitionHelper` expects
                     val assessmentEventGsons = EventProviderUtil.getLiteracyAssessmentEventGsons(
-                        literacySkill = ModelLiteracySkill.FAMILIAR_WORD_READING,
+                        literacySkill = LiteracySkill.FAMILIAR_WORD_READING,
                         contentIds = listOf(wordGson.id),
                         contentType = ContentType.WORD,
                         context = context,

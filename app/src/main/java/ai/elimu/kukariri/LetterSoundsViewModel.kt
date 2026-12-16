@@ -5,7 +5,7 @@ import ai.elimu.content_provider.utils.ContentProviderUtil
 import ai.elimu.kukariri.logic.UnlockHelper
 import ai.elimu.model.v2.enums.analytics.ContentType
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper
-import ai.elimu.model.v2.enums.content.LiteracySkill as ModelLiteracySkill
+import ai.elimu.model.v2.enums.content.LiteracySkill
 import android.app.Application
 import android.content.Context
 import android.util.Log
@@ -134,7 +134,7 @@ class LetterSoundsViewModel(application: Application) : AndroidViewModel(applica
         // The events are returned with the most recent ones first, which is what
         // `SpacedRepetitionHelper` expects
         val assessmentEventGsons = EventProviderUtil.getLiteracyAssessmentEventGsons(
-            literacySkill = ModelLiteracySkill.LETTER_IDENTIFICATION,
+            literacySkill = LiteracySkill.LETTER_IDENTIFICATION,
             contentIds = listOf(letterSoundId),
             contentType = ContentType.LETTER_SOUND,
             context = context,
