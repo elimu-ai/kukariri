@@ -2,9 +2,9 @@ package ai.elimu.kukariri
 
 import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
-import ai.elimu.kukariri.logic.SpacedRepetitionHelper
 import ai.elimu.kukariri.logic.UnlockHelper
 import ai.elimu.model.v2.enums.analytics.ContentType
+import ai.elimu.model.v2.srs.SpacedRepetitionHelper
 import ai.elimu.model.v2.enums.content.LiteracySkill as ModelLiteracySkill
 import android.app.Application
 import android.content.Context
@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Calendar
 
 /** One row in the table: e.g. `/e/ → e` with its mastery. */
 data class LetterSoundItem(
@@ -141,7 +142,7 @@ class LetterSoundsViewModel(application: Application) : AndroidViewModel(applica
         )
         Log.d(javaClass.name, "assessmentEventGsons.size: ${assessmentEventGsons.size}")
 
-        val recallProbability: Float = SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons)
+        val recallProbability: Float = SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, Calendar.getInstance())
         Log.d(javaClass.name, "recallProbability: ${recallProbability}")
         return recallProbability
     }

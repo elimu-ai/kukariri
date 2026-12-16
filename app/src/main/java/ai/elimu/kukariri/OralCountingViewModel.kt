@@ -1,8 +1,8 @@
 package ai.elimu.kukariri
 
 import ai.elimu.analytics.utils.EventProviderUtil
-import ai.elimu.kukariri.logic.SpacedRepetitionHelper
 import ai.elimu.model.v2.enums.content.NumeracySkill
+import ai.elimu.model.v2.srs.SpacedRepetitionHelper
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Calendar
 
 sealed interface OralCountingUiState {
     data object Loading : OralCountingUiState
@@ -65,7 +66,7 @@ class OralCountingViewModel(application: Application) : AndroidViewModel(applica
                     analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
                 )
                 val recallProbability =
-                    SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons)
+                    SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, Calendar.getInstance())
                 item.copy(
                     recallProbability = recallProbability,
                     masteryStars = starsFor(recallProbability)

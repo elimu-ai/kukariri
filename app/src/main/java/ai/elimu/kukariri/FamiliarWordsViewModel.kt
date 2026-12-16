@@ -2,8 +2,8 @@ package ai.elimu.kukariri
 
 import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
-import ai.elimu.kukariri.logic.SpacedRepetitionHelper
 import ai.elimu.model.v2.enums.analytics.ContentType
+import ai.elimu.model.v2.srs.SpacedRepetitionHelper
 import ai.elimu.model.v2.enums.content.LiteracySkill as ModelLiteracySkill
 import android.app.Application
 import android.util.Log
@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Calendar
 
 /** One row in the table: e.g. `cat` with its mastery. */
 data class FamiliarWordItem(
@@ -82,7 +83,7 @@ class FamiliarWordsViewModel(application: Application) : AndroidViewModel(applic
                         analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID
                     )
                     val recallProbability =
-                        SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons)
+                        SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, Calendar.getInstance())
                     FamiliarWordItem(
                         id = wordGson.id,
                         text = wordGson.text.orEmpty(),
