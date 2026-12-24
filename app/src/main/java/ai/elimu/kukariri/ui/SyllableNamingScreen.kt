@@ -86,9 +86,9 @@ private fun SyllableRow(item: SyllableItem) {
             .height(IntrinsicSize.Min),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // "/kæ/"
+        // "c + a"
         Text(
-            text = "/${item.sounds}/",
+            text = item.letters,
             fontSize = 28.sp,
             modifier = Modifier
                 .weight(0.4f)
@@ -110,9 +110,9 @@ private fun SyllableTablePreview() {
         SyllableNamingContent(
             uiState = SyllableNamingUiState.Success(
                 listOf(
-                    SyllableItem(listOf(1, 2), "kæ", 120, 0.72f, 4),
-                    SyllableItem(listOf(2, 3), "æt", 100, 0.10f, 0),
-                    SyllableItem(listOf(4, 2), "sæ", 90, 0.25f, 1)
+                    SyllableItem(listOf(1, 2), "c + a", 120, 0.72f, 4),
+                    SyllableItem(listOf(2, 3), "a + t", 100, 0.10f, 0),
+                    SyllableItem(listOf(4, 2), "s + a", 90, 0.25f, 1)
                 )
             ),
             onRetry = {}
