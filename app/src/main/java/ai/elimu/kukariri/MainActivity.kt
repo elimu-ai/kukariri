@@ -18,6 +18,7 @@ class MainActivity : ComponentActivity() {
 
     private val phonemicAwarenessViewModel: PhonemicAwarenessViewModel by viewModels()
     private val letterSoundsViewModel: LetterSoundsViewModel by viewModels()
+    private val syllableNamingViewModel: SyllableNamingViewModel by viewModels()
     private val familiarWordsViewModel: FamiliarWordsViewModel by viewModels()
     private val oralCountingViewModel: OralCountingViewModel by viewModels()
 
@@ -36,6 +37,7 @@ class MainActivity : ComponentActivity() {
                 KukaririApp(
                     phonemicAwarenessViewModel,
                     letterSoundsViewModel,
+                    syllableNamingViewModel,
                     familiarWordsViewModel,
                     oralCountingViewModel
                 )
