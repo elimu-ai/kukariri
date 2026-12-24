@@ -61,9 +61,16 @@ class SyllableNamingViewModel(application: Application) : AndroidViewModel(appli
 
         return try {
             // The syllables are extracted from the letter-sounds of the words
-            val items = syllableItemsFrom(
-                ContentProviderUtil.getAllWordGsons(context, providerApplicationId)
-            ).map { item ->
+            val wordGsons = ContentProviderUtil.getAllWordGsons(context, providerApplicationId)
+            wordGsons.forEach { wordGson ->
+                ensureActive()
+
+                // The words are provided without their letter-sounds, so they are looked up here
+                wordGson.letterSounds = ContentProviderUtil.getLetterSoundGsons(
+                    wordGson.id, context, providerApplicationId
+                )
+            }
+            val items = syllableItemsFrom(wordGsons).map { item ->
                 // Stop querying if this load has been replaced by a newer one
                 ensureActive()
 
