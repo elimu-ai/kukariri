@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.text.NumberFormat
 
 /**
  * The `SYLLABLE_NAMING` skill: lists each syllable and the student's mastery of naming it.
@@ -86,10 +87,11 @@ private fun SyllableRow(item: SyllableItem) {
             .height(IntrinsicSize.Min),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // "/kæ/"
+        // "c + a (3,548)"
         Text(
-            text = "/${item.sounds}/",
-            fontSize = 28.sp,
+            text = "${item.letters} (${NumberFormat.getIntegerInstance().format(item.usageCount)})",
+            // Smaller than in the other tables, to fit the letters and the count
+            fontSize = 20.sp,
             modifier = Modifier
                 .weight(0.4f)
                 .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -110,9 +112,9 @@ private fun SyllableTablePreview() {
         SyllableNamingContent(
             uiState = SyllableNamingUiState.Success(
                 listOf(
-                    SyllableItem(listOf(1, 2), "kæ", 120, 0.72f, 4),
-                    SyllableItem(listOf(2, 3), "æt", 100, 0.10f, 0),
-                    SyllableItem(listOf(4, 2), "sæ", 90, 0.25f, 1)
+                    SyllableItem(listOf(1, 2), "c + a", 120, 0.72f, 4),
+                    SyllableItem(listOf(2, 3), "a + t", 100, 0.10f, 0),
+                    SyllableItem(listOf(4, 2), "s + a", 90, 0.25f, 1)
                 )
             ),
             onRetry = {}
