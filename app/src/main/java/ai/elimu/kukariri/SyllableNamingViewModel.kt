@@ -4,9 +4,11 @@ import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
 import ai.elimu.model.v2.enums.analytics.ContentType
 import ai.elimu.model.v2.enums.content.LiteracySkill
+import ai.elimu.model.v2.gson.content.LetterSoundGson
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper
 import android.app.Application
 import android.util.Log
+import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
@@ -61,14 +63,20 @@ class SyllableNamingViewModel(application: Application) : AndroidViewModel(appli
 
         return try {
             // The syllables are extracted from the letter-sounds of the words
+            // The words are provided without their letter-sounds, since including them is too slow.
+            // So the letter-sounds are loaded once, and only their IDs are looked up per word.
+            val letterSoundsById = ContentProviderUtil
+                .getAllLetterSoundGsons(context, providerApplicationId)
+                .associateBy { it.id }
             val wordGsons = ContentProviderUtil.getAllWordGsons(context, providerApplicationId)
             wordGsons.forEach { wordGson ->
                 ensureActive()
 
-                // The words are provided without their letter-sounds, so they are looked up here
-                wordGson.letterSounds = ContentProviderUtil.getLetterSoundGsons(
-                    wordGson.id, context, providerApplicationId
-                )
+                wordGson.letterSounds =
+                    letterSoundIdsOf(wordGson.id, providerApplicationId).map { letterSoundId ->
+                        // An unknown letter-sound has no sound, so its pairs are skipped
+                        letterSoundsById[letterSoundId] ?: LetterSoundGson()
+                    }
             }
             val items = syllableItemsFrom(wordGsons).map { item ->
                 // Stop querying if this load has been replaced by a newer one
@@ -100,6 +108,19 @@ class SyllableNamingViewModel(application: Application) : AndroidViewModel(appli
         } catch (e: Exception) {
             Log.e(TAG, "Failed to load syllables", e)
             SyllableNamingUiState.Error(e.message ?: e::class.java.simpleName)
+        }
+    }
+
+    /** The IDs of the letter-sounds of a word, in the order in which they appear in the word. */
+    private fun letterSoundIdsOf(wordId: Long, providerApplicationId: String): List<Long> {
+        val uri = ("content://$providerApplicationId.provider.letter_sound_provider" +
+                "/letter_sounds/by-word-id/$wordId").toUri()
+        val cursor = getApplication<Application>().contentResolver.query(uri, null, null, null, null)
+        return checkNotNull(cursor) { "cursor == null" }.use {
+            val columnIndex = it.getColumnIndexOrThrow("letterSounds_id")
+            buildList {
+                while (it.moveToNext()) add(it.getLong(columnIndex))
+            }
         }
     }
 
