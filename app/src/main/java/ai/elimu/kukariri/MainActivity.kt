@@ -52,7 +52,6 @@ class MainActivity : ComponentActivity() {
         // Reload the masteries every time the student returns to the app
         phonemicAwarenessViewModel.load()
         letterSoundsViewModel.load()
-        syllableNamingViewModel.load()
         familiarWordsViewModel.load()
         oralCountingViewModel.load()
     }

@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /**
@@ -34,6 +35,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun SyllableNamingScreen(viewModel: SyllableNamingViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    // Loading is slow, so it only happens while this screen is shown
+    LifecycleStartEffect(viewModel) {
+        viewModel.load()
+        onStopOrDispose {}
+    }
     SyllableNamingContent(uiState = uiState, onRetry = viewModel::load)
 }
 

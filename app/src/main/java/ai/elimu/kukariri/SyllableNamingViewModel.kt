@@ -39,9 +39,13 @@ class SyllableNamingViewModel(application: Application) : AndroidViewModel(appli
 
     private var loadJob: Job? = null
 
+    /** Kept, since extracting the syllables is slow. Only the masteries are reloaded. */
+    @Volatile
+    private var cachedSyllables: List<SyllableItem>? = null
+
     /**
-     * (Re)loads the syllables and their masteries. Called from `MainActivity.onStart`, so the
-     * masteries are refreshed every time the student returns to the app.
+     * (Re)loads the syllables and their masteries. Called every time the screen is shown, so the
+     * masteries are refreshed when the student returns to it.
      */
     fun load() {
         loadJob?.cancel()
@@ -63,22 +67,9 @@ class SyllableNamingViewModel(application: Application) : AndroidViewModel(appli
 
         return try {
             // The syllables are extracted from the letter-sounds of the words
-            // The words are provided without their letter-sounds, since including them is too slow.
-            // So the letter-sounds are loaded once, and only their IDs are looked up per word.
-            val letterSoundsById = ContentProviderUtil
-                .getAllLetterSoundGsons(context, providerApplicationId)
-                .associateBy { it.id }
-            val wordGsons = ContentProviderUtil.getAllWordGsons(context, providerApplicationId)
-            wordGsons.forEach { wordGson ->
-                ensureActive()
-
-                wordGson.letterSounds =
-                    letterSoundIdsOf(wordGson.id, providerApplicationId).map { letterSoundId ->
-                        // An unknown letter-sound has no sound, so its pairs are skipped
-                        letterSoundsById[letterSoundId] ?: LetterSoundGson()
-                    }
-            }
-            val items = syllableItemsFrom(wordGsons).map { item ->
+            val syllables = cachedSyllables
+                ?: loadSyllables(providerApplicationId).also { cachedSyllables = it.ifEmpty { null } }
+            val items = syllables.map { item ->
                 // Stop querying if this load has been replaced by a newer one
                 ensureActive()
 
@@ -109,6 +100,28 @@ class SyllableNamingViewModel(application: Application) : AndroidViewModel(appli
             Log.e(TAG, "Failed to load syllables", e)
             SyllableNamingUiState.Error(e.message ?: e::class.java.simpleName)
         }
+    }
+
+    /** Extracts the syllables from the words. The masteries are not yet calculated. */
+    private fun CoroutineScope.loadSyllables(providerApplicationId: String): List<SyllableItem> {
+        val context = getApplication<Application>()
+
+        // The words are provided without their letter-sounds, since including them is too slow.
+        // So the letter-sounds are loaded once, and only their IDs are looked up per word.
+        val letterSoundsById = ContentProviderUtil
+            .getAllLetterSoundGsons(context, providerApplicationId)
+            .associateBy { it.id }
+        val wordGsons = ContentProviderUtil.getAllWordGsons(context, providerApplicationId)
+        wordGsons.forEach { wordGson ->
+            ensureActive()
+
+            wordGson.letterSounds =
+                letterSoundIdsOf(wordGson.id, providerApplicationId).map { letterSoundId ->
+                    // An unknown letter-sound has no sound, so its pairs are skipped
+                    letterSoundsById[letterSoundId] ?: LetterSoundGson()
+                }
+        }
+        return syllableItemsFrom(wordGsons)
     }
 
     /** The IDs of the letter-sounds of a word, in the order in which they appear in the word. */
