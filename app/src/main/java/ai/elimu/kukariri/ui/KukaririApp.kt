@@ -7,6 +7,7 @@ import ai.elimu.kukariri.PhonemicAwarenessViewModel
 import ai.elimu.kukariri.R
 import ai.elimu.kukariri.Skill
 import ai.elimu.kukariri.SkillCategory
+import ai.elimu.kukariri.SyllableNamingViewModel
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +50,7 @@ import kotlinx.coroutines.launch
 fun KukaririApp(
     phonemicAwarenessViewModel: PhonemicAwarenessViewModel,
     letterSoundsViewModel: LetterSoundsViewModel,
+    syllableNamingViewModel: SyllableNamingViewModel,
     familiarWordsViewModel: FamiliarWordsViewModel,
     oralCountingViewModel: OralCountingViewModel
 ) {
@@ -121,6 +123,7 @@ fun KukaririApp(
                     Skill.PHONEMIC_AWARENESS ->
                         PhonemicAwarenessScreen(phonemicAwarenessViewModel)
                     Skill.LETTER_IDENTIFICATION -> LetterSoundsScreen(letterSoundsViewModel)
+                    Skill.SYLLABLE_NAMING -> SyllableNamingScreen(syllableNamingViewModel)
                     Skill.FAMILIAR_WORD_READING -> FamiliarWordsScreen(familiarWordsViewModel)
                     Skill.ORAL_COUNTING -> OralCountingScreen(oralCountingViewModel)
                 }
