@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -84,7 +85,9 @@ private fun SyllableRow(item: SyllableItem) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(IntrinsicSize.Min),
+            .height(IntrinsicSize.Min)
+            // Gray out syllables that are not yet unlocked for memorization
+            .alpha(if (item.isUnlocked) 1f else LOCKED_ALPHA),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // "c + a (3,548)"
@@ -114,7 +117,8 @@ private fun SyllableTablePreview() {
                 listOf(
                     SyllableItem(listOf(1, 2), "c + a", 120, 0.72f, 4),
                     SyllableItem(listOf(2, 3), "a + t", 100, 0.10f, 0),
-                    SyllableItem(listOf(4, 2), "s + a", 90, 0.25f, 1)
+                    SyllableItem(listOf(4, 2), "s + a", 90, 0.25f, 1),
+                    SyllableItem(listOf(3, 4), "t + s", 80, 0.00f, 0, isUnlocked = false)
                 )
             ),
             onRetry = {}
