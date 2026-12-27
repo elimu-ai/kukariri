@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-/** Opacity of the rows of letter-sounds that are still locked. */
-private const val LOCKED_ALPHA = 0.38f
+/** Opacity of the table rows of items that are still locked. */
+internal const val LOCKED_ALPHA = 0.38f
 
 /**
  * The `LETTER_IDENTIFICATION` skill. The surrounding `Scaffold` is provided by [KukaririApp].
