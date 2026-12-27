@@ -2,6 +2,7 @@ package ai.elimu.kukariri
 
 import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
+import ai.elimu.kukariri.logic.UnlockHelper
 import ai.elimu.model.v2.enums.analytics.ContentType
 import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.gson.content.LetterSoundGson
@@ -89,10 +90,14 @@ class SyllableNamingViewModel(application: Application) : AndroidViewModel(appli
                     masteryStars = starsFor(recallProbability)
                 )
             }
-            if (items.isEmpty()) {
+            val unlockedIndices = UnlockHelper.getUnlockedIndices(items.map { it.recallProbability })
+            val itemsWithUnlockStatus = items.mapIndexed { index, item ->
+                item.copy(isUnlocked = index in unlockedIndices)
+            }
+            if (itemsWithUnlockStatus.isEmpty()) {
                 SyllableNamingUiState.Empty
             } else {
-                SyllableNamingUiState.Success(items)
+                SyllableNamingUiState.Success(itemsWithUnlockStatus)
             }
         } catch (e: CancellationException) {
             throw e

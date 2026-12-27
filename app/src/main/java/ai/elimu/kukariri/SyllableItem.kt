@@ -1,5 +1,6 @@
 package ai.elimu.kukariri
 
+import ai.elimu.kukariri.logic.UnlockHelper
 import ai.elimu.model.v2.gson.content.LetterSoundGson
 import ai.elimu.model.v2.gson.content.WordGson
 
@@ -13,7 +14,9 @@ data class SyllableItem(
     /** Probability (0.0..1.0) that the student can still name the syllable. */
     val recallProbability: Float,
     /** 0..[MAX_STARS] */
-    val masteryStars: Int
+    val masteryStars: Int,
+    /** `false` if the student should not memorize this syllable yet. See [UnlockHelper]. */
+    val isUnlocked: Boolean = true
 )
 
 /**
