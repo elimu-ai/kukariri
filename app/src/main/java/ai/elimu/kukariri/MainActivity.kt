@@ -8,6 +8,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
@@ -32,6 +35,7 @@ class MainActivity : ComponentActivity() {
         Log.i(TAG, "deviceLanguage: $deviceLanguage")
 
         enableEdgeToEdge()
+        hideStatusBar()
         setContent {
             KukaririTheme {
                 KukaririApp(
@@ -54,5 +58,13 @@ class MainActivity : ComponentActivity() {
         letterSoundsViewModel.load()
         familiarWordsViewModel.load()
         oralCountingViewModel.load()
+    }
+
+    /** Hides the status bar. A swipe from the top edge reveals it temporarily. */
+    private fun hideStatusBar() {
+        val insetsController = WindowCompat.getInsetsController(window, window.decorView)
+        insetsController.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        insetsController.hide(WindowInsetsCompat.Type.statusBars())
     }
 }
