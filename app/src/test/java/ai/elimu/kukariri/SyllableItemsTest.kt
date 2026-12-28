@@ -49,6 +49,18 @@ class SyllableItemsTest {
         assertEquals(listOf("c + a"), items.map { it.letters })
     }
 
+    @Test
+    fun syllableItemsFrom_excludesPairsWithZeroUsageCount() {
+        val items = syllableItemsFrom(
+            listOf(
+                word(10, k, a),
+                word(0, a, t)
+            )
+        )
+
+        assertEquals(listOf("c + a"), items.map { it.letters })
+    }
+
     private fun letterSound(letterSoundId: Long, letter: String, ipaValue: String) =
         LetterSoundGson().apply {
             id = letterSoundId

@@ -24,7 +24,8 @@ data class SyllableItem(
  * E.g. "cat" contains the pairs "c + a" and "a + t". The usage count of a pair is the sum of the usage
  * counts of the words in which it occurs, counted once per occurrence.
  *
- * Pairs which include a letter-sound without a sound are skipped.
+ * Pairs which include a letter-sound without a sound are skipped, as are pairs with a usage count of
+ * zero, since there is no need to teach syllables which aren't used.
  *
  * The mastery of the returned items is not yet calculated.
  */
@@ -47,6 +48,7 @@ internal fun syllableItemsFrom(wordGsons: List<WordGson>): List<SyllableItem> =
                 masteryStars = 0
             )
         }
+        .filter { it.usageCount > 0 }
         .sortedByDescending { it.usageCount }
 
 private fun LetterSoundGson.ipa(): String =
