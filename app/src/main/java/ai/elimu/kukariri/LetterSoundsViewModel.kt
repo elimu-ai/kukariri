@@ -4,6 +4,7 @@ import ai.elimu.analytics.utils.EventProviderUtil
 import ai.elimu.content_provider.utils.ContentProviderUtil
 import ai.elimu.kukariri.logic.UnlockHelper
 import ai.elimu.model.v2.enums.analytics.ContentType
+import ai.elimu.model.v2.gson.content.LetterSoundGson
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper
 import ai.elimu.model.v2.enums.content.LiteracySkill
 import android.app.Application
@@ -45,6 +46,29 @@ sealed interface LetterSoundsUiState {
 }
 
 const val MAX_STARS = 5
+
+internal fun letterSoundItemsFrom(
+    letterSoundGsons: List<LetterSoundGson>,
+    recallProbabilityFor: (LetterSoundGson) -> Float
+): List<LetterSoundItem> =
+    letterSoundGsons
+        .filter { letterSoundGson ->
+            letterSoundGson.sounds.orEmpty()
+                .any { !it.valueIpa.isNullOrBlank() }
+        }
+        .map { letterSoundGson ->
+            val recallProbability = recallProbabilityFor(letterSoundGson)
+            LetterSoundItem(
+                id = letterSoundGson.id,
+                sound = letterSoundGson.sounds.orEmpty()
+                    .joinToString("") { it.valueIpa.orEmpty() },
+                letters = letterSoundGson.letters.orEmpty()
+                    .joinToString("") { it.text.orEmpty() },
+                usageCount = letterSoundGson.usageCount ?: 0,
+                recallProbability = recallProbability,
+                masteryStars = starsFor(recallProbability)
+            )
+        }
 
 /**
  * Number of filled stars (0..[MAX_STARS]) for a recall probability.
@@ -94,21 +118,11 @@ class LetterSoundsViewModel(application: Application) : AndroidViewModel(applica
         Log.i(TAG, "providerApplicationId: $providerApplicationId")
 
         return try {
-            val items = ContentProviderUtil
-                .getAllLetterSoundGsons(context, providerApplicationId)
-                .map { letterSoundGson ->
-                    val recallProbability = recallProbabilityFor(letterSoundGson.id, context)
-                    LetterSoundItem(
-                        id = letterSoundGson.id,
-                        sound = letterSoundGson.sounds.orEmpty()
-                            .joinToString("") { it.valueIpa.orEmpty() },
-                        letters = letterSoundGson.letters.orEmpty()
-                            .joinToString("") { it.text.orEmpty() },
-                        usageCount = letterSoundGson.usageCount ?: 0,
-                        recallProbability = recallProbability,
-                        masteryStars = starsFor(recallProbability)
-                    )
-                }
+            val items = letterSoundItemsFrom(
+                ContentProviderUtil.getAllLetterSoundGsons(context, providerApplicationId)
+            ) { letterSoundGson ->
+                recallProbabilityFor(letterSoundGson.id, context)
+            }
             val unlockedIndices = UnlockHelper.getUnlockedIndices(items.map { it.recallProbability })
             val itemsWithUnlockStatus = items.mapIndexed { index, item ->
                 item.copy(isUnlocked = index in unlockedIndices)
