@@ -97,8 +97,7 @@ class LetterSoundsViewModel(application: Application) : AndroidViewModel(applica
             val items = ContentProviderUtil
                 .getAllLetterSoundGsons(context, providerApplicationId)
                 .filterNot { letterSoundGson ->
-                    val sounds = letterSoundGson.sounds.orEmpty()
-                    sounds.isNotEmpty() && sounds.all { it.valueIpa == "∅" }
+                    letterSoundGson.sounds.orEmpty().all { it.valueIpa == "∅" }
                 }
                 .map { letterSoundGson ->
                     val recallProbability = recallProbabilityFor(letterSoundGson.id, context)
