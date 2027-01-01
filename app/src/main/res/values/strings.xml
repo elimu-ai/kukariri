@@ -8,11 +8,13 @@
     <string name="skill_syllable_naming">🧩 Syllable naming</string>
     <string name="skill_familiar_word_reading">🔤 Familiar word reading</string>
     <string name="skill_oral_counting">🔢 Oral counting</string>
+    <string name="skill_addition">➕ Addition</string>
     <string name="open_navigation_drawer">Open navigation drawer</string>
     <string name="column_word">Word</string>
     <string name="column_sound">Sound</string>
     <string name="column_syllable">Syllable</string>
     <string name="column_numbers">Numbers</string>
+    <string name="column_addition">Addition</string>
     <string name="column_letter_sound">Letter-sound</string>
     <string name="column_mastery">Mastery</string>
     <string name="loading">Loading...</string>
