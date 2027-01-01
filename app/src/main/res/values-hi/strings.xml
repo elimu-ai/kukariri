@@ -13,4 +13,6 @@
     <string name="column_sound">ध्वनि</string>
     <string name="column_syllable">शब्दांश</string>
     <string name="column_numbers">संख्याएँ</string>
+    <string name="column_letter_sound">अक्षर-ध्वनि</string>
+    <string name="column_mastery">महारत</string>
 </resources>

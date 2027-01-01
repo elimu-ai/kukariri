@@ -3,6 +3,7 @@ package ai.elimu.kukariri.ui
 import ai.elimu.kukariri.LetterSoundItem
 import ai.elimu.kukariri.LetterSoundsUiState
 import ai.elimu.kukariri.LetterSoundsViewModel
+import ai.elimu.kukariri.R
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -61,7 +63,7 @@ fun LetterSoundsContent(uiState: LetterSoundsUiState, onRetry: () -> Unit) {
 @Composable
 private fun LetterSoundTable(items: List<LetterSoundItem>) {
     Column(Modifier.fillMaxSize()) {
-        MasteryTableHeader(itemColumnTitle = "Letter-sound")
+        MasteryTableHeader(itemColumnTitle = stringResource(R.string.column_letter_sound))
         HorizontalDivider(thickness = 2.dp)
         LazyColumn(Modifier.fillMaxSize()) {
             items(items, key = { it.id }) { item ->

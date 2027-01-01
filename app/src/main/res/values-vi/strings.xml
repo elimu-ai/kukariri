@@ -13,4 +13,6 @@
     <string name="column_sound">Âm thanh</string>
     <string name="column_syllable">Âm tiết</string>
     <string name="column_numbers">Các số</string>
+    <string name="column_letter_sound">Chữ – âm</string>
+    <string name="column_mastery">Thành thạo</string>
 </resources>

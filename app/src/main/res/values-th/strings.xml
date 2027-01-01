@@ -13,4 +13,6 @@
     <string name="column_sound">เสียง</string>
     <string name="column_syllable">พยางค์</string>
     <string name="column_numbers">ตัวเลข</string>
+    <string name="column_letter_sound">เสียงตัวอักษร</string>
+    <string name="column_mastery">ความเชี่ยวชาญ</string>
 </resources>

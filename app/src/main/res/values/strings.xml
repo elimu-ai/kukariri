@@ -13,4 +13,6 @@
     <string name="column_sound">Sound</string>
     <string name="column_syllable">Syllable</string>
     <string name="column_numbers">Numbers</string>
+    <string name="column_letter_sound">Letter-sound</string>
+    <string name="column_mastery">Mastery</string>
 </resources>

@@ -13,4 +13,6 @@
     <string name="column_sound">Tunog</string>
     <string name="column_syllable">Pantig</string>
     <string name="column_numbers">Mga numero</string>
+    <string name="column_letter_sound">Titik-tunog</string>
+    <string name="column_mastery">Kahusayan</string>
 </resources>
