@@ -40,15 +40,15 @@ fun PhonemicAwarenessScreen(viewModel: PhonemicAwarenessViewModel) {
 @Composable
 fun PhonemicAwarenessContent(uiState: PhonemicAwarenessUiState, onRetry: () -> Unit) {
     when (uiState) {
-        PhonemicAwarenessUiState.Loading -> CenteredMessage("Loading...") {
+        PhonemicAwarenessUiState.Loading -> CenteredMessage(stringResource(R.string.loading)) {
             CircularProgressIndicator()
         }
 
         PhonemicAwarenessUiState.ProviderNotInstalled ->
-            CenteredMessage("Provider missing", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.provider_missing), onRetry = onRetry)
 
         PhonemicAwarenessUiState.Empty ->
-            CenteredMessage("Empty", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.empty), onRetry = onRetry)
 
         is PhonemicAwarenessUiState.Error ->
             CenteredMessage(uiState.message, onRetry = onRetry)

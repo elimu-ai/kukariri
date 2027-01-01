@@ -13,4 +13,10 @@
     <string name="column_sound">Sound</string>
     <string name="column_syllable">Syllable</string>
     <string name="column_numbers">Numbers</string>
+    <string name="column_letter_sound">Letter-sound</string>
+    <string name="column_mastery">Mastery</string>
+    <string name="loading">Loading...</string>
+    <string name="provider_missing">Provider missing</string>
+    <string name="empty">Empty</string>
+    <string name="retry">Retry</string>
 </resources>

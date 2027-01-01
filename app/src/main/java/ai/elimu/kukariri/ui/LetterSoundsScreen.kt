@@ -3,6 +3,7 @@ package ai.elimu.kukariri.ui
 import ai.elimu.kukariri.LetterSoundItem
 import ai.elimu.kukariri.LetterSoundsUiState
 import ai.elimu.kukariri.LetterSoundsViewModel
+import ai.elimu.kukariri.R
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -41,15 +43,15 @@ fun LetterSoundsScreen(viewModel: LetterSoundsViewModel) {
 @Composable
 fun LetterSoundsContent(uiState: LetterSoundsUiState, onRetry: () -> Unit) {
     when (uiState) {
-        LetterSoundsUiState.Loading -> CenteredMessage("Loading...") {
+        LetterSoundsUiState.Loading -> CenteredMessage(stringResource(R.string.loading)) {
             CircularProgressIndicator()
         }
 
         LetterSoundsUiState.ProviderNotInstalled ->
-            CenteredMessage("Provider missing", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.provider_missing), onRetry = onRetry)
 
         LetterSoundsUiState.Empty ->
-            CenteredMessage("Empty", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.empty), onRetry = onRetry)
 
         is LetterSoundsUiState.Error ->
             CenteredMessage(uiState.message, onRetry = onRetry)
@@ -61,7 +63,7 @@ fun LetterSoundsContent(uiState: LetterSoundsUiState, onRetry: () -> Unit) {
 @Composable
 private fun LetterSoundTable(items: List<LetterSoundItem>) {
     Column(Modifier.fillMaxSize()) {
-        MasteryTableHeader(itemColumnTitle = "Letter-sound")
+        MasteryTableHeader(itemColumnTitle = stringResource(R.string.column_letter_sound))
         HorizontalDivider(thickness = 2.dp)
         LazyColumn(Modifier.fillMaxSize()) {
             items(items, key = { it.id }) { item ->

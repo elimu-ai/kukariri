@@ -40,12 +40,12 @@ fun OralCountingScreen(viewModel: OralCountingViewModel) {
 @Composable
 fun OralCountingContent(uiState: OralCountingUiState, onRetry: () -> Unit) {
     when (uiState) {
-        OralCountingUiState.Loading -> CenteredMessage("Loading...") {
+        OralCountingUiState.Loading -> CenteredMessage(stringResource(R.string.loading)) {
             CircularProgressIndicator()
         }
 
         OralCountingUiState.ProviderNotInstalled ->
-            CenteredMessage("Provider missing", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.provider_missing), onRetry = onRetry)
 
         is OralCountingUiState.Error ->
             CenteredMessage(uiState.message, onRetry = onRetry)
