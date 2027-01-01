@@ -17,5 +17,6 @@ enum class Skill(@StringRes val labelResId: Int, val category: SkillCategory) {
     LETTER_IDENTIFICATION(R.string.skill_letter_identification, SkillCategory.LITERACY),
     SYLLABLE_NAMING(R.string.skill_syllable_naming, SkillCategory.LITERACY),
     FAMILIAR_WORD_READING(R.string.skill_familiar_word_reading, SkillCategory.LITERACY),
-    ORAL_COUNTING(R.string.skill_oral_counting, SkillCategory.NUMERACY)
+    ORAL_COUNTING(R.string.skill_oral_counting, SkillCategory.NUMERACY),
+    ADDITION(R.string.skill_addition, SkillCategory.NUMERACY)
 }

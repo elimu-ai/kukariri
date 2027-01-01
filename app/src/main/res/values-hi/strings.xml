@@ -8,11 +8,13 @@
     <string name="skill_syllable_naming">🧩 शब्दांश पढ़ना</string>
     <string name="skill_familiar_word_reading">🔤 परिचित शब्द पढ़ना</string>
     <string name="skill_oral_counting">🔢 मौखिक गिनती</string>
+    <string name="skill_addition">➕ जोड़</string>
     <string name="open_navigation_drawer">नेविगेशन ड्रॉअर खोलें</string>
     <string name="column_word">शब्द</string>
     <string name="column_sound">ध्वनि</string>
     <string name="column_syllable">शब्दांश</string>
     <string name="column_numbers">संख्याएँ</string>
+    <string name="column_addition">जोड़</string>
     <string name="column_letter_sound">अक्षर-ध्वनि</string>
     <string name="column_mastery">महारत</string>
     <string name="loading">लोड हो रहा है...</string>

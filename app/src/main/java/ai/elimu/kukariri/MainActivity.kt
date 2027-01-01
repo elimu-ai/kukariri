@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
     private val syllableNamingViewModel: SyllableNamingViewModel by viewModels()
     private val familiarWordsViewModel: FamiliarWordsViewModel by viewModels()
     private val oralCountingViewModel: OralCountingViewModel by viewModels()
+    private val additionViewModel: AdditionViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Log.i(TAG, "onCreate")
@@ -43,7 +44,8 @@ class MainActivity : ComponentActivity() {
                     letterSoundsViewModel,
                     syllableNamingViewModel,
                     familiarWordsViewModel,
-                    oralCountingViewModel
+                    oralCountingViewModel,
+                    additionViewModel
                 )
             }
         }
@@ -58,6 +60,7 @@ class MainActivity : ComponentActivity() {
         letterSoundsViewModel.load()
         familiarWordsViewModel.load()
         oralCountingViewModel.load()
+        additionViewModel.load()
     }
 
     /** Hides the status bar. A swipe from the top edge reveals it temporarily. */
