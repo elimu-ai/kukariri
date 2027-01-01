@@ -50,7 +50,7 @@ internal fun CenteredMessage(
         leading?.invoke()
         Text(message, style = MaterialTheme.typography.bodyLarge)
         if (onRetry != null) {
-            Button(onClick = onRetry) { Text("Retry") }
+            Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
         }
     }
 }

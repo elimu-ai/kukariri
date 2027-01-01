@@ -40,15 +40,15 @@ fun FamiliarWordsScreen(viewModel: FamiliarWordsViewModel) {
 @Composable
 fun FamiliarWordsContent(uiState: FamiliarWordsUiState, onRetry: () -> Unit) {
     when (uiState) {
-        FamiliarWordsUiState.Loading -> CenteredMessage("Loading...") {
+        FamiliarWordsUiState.Loading -> CenteredMessage(stringResource(R.string.loading)) {
             CircularProgressIndicator()
         }
 
         FamiliarWordsUiState.ProviderNotInstalled ->
-            CenteredMessage("Provider missing", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.provider_missing), onRetry = onRetry)
 
         FamiliarWordsUiState.Empty ->
-            CenteredMessage("Empty", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.empty), onRetry = onRetry)
 
         is FamiliarWordsUiState.Error ->
             CenteredMessage(uiState.message, onRetry = onRetry)

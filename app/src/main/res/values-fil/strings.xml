@@ -15,4 +15,8 @@
     <string name="column_numbers">Mga numero</string>
     <string name="column_letter_sound">Titik-tunog</string>
     <string name="column_mastery">Kahusayan</string>
+    <string name="loading">Naglo-load...</string>
+    <string name="provider_missing">Nawawala ang provider</string>
+    <string name="empty">Walang laman</string>
+    <string name="retry">Subukan muli</string>
 </resources>

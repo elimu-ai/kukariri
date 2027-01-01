@@ -15,4 +15,8 @@
     <string name="column_numbers">Các số</string>
     <string name="column_letter_sound">Chữ – âm</string>
     <string name="column_mastery">Thành thạo</string>
+    <string name="loading">Đang tải...</string>
+    <string name="provider_missing">Thiếu trình cung cấp nội dung</string>
+    <string name="empty">Trống</string>
+    <string name="retry">Thử lại</string>
 </resources>

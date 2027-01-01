@@ -43,15 +43,15 @@ fun LetterSoundsScreen(viewModel: LetterSoundsViewModel) {
 @Composable
 fun LetterSoundsContent(uiState: LetterSoundsUiState, onRetry: () -> Unit) {
     when (uiState) {
-        LetterSoundsUiState.Loading -> CenteredMessage("Loading...") {
+        LetterSoundsUiState.Loading -> CenteredMessage(stringResource(R.string.loading)) {
             CircularProgressIndicator()
         }
 
         LetterSoundsUiState.ProviderNotInstalled ->
-            CenteredMessage("Provider missing", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.provider_missing), onRetry = onRetry)
 
         LetterSoundsUiState.Empty ->
-            CenteredMessage("Empty", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.empty), onRetry = onRetry)
 
         is LetterSoundsUiState.Error ->
             CenteredMessage(uiState.message, onRetry = onRetry)

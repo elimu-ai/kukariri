@@ -15,4 +15,8 @@
     <string name="column_numbers">ตัวเลข</string>
     <string name="column_letter_sound">เสียงตัวอักษร</string>
     <string name="column_mastery">ความเชี่ยวชาญ</string>
+    <string name="loading">กำลังโหลด...</string>
+    <string name="provider_missing">ไม่พบผู้ให้บริการเนื้อหา</string>
+    <string name="empty">ว่างเปล่า</string>
+    <string name="retry">ลองอีกครั้ง</string>
 </resources>

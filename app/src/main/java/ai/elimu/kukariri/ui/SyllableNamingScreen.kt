@@ -49,15 +49,15 @@ fun SyllableNamingScreen(viewModel: SyllableNamingViewModel) {
 @Composable
 fun SyllableNamingContent(uiState: SyllableNamingUiState, onRetry: () -> Unit) {
     when (uiState) {
-        SyllableNamingUiState.Loading -> CenteredMessage("Loading...") {
+        SyllableNamingUiState.Loading -> CenteredMessage(stringResource(R.string.loading)) {
             CircularProgressIndicator()
         }
 
         SyllableNamingUiState.ProviderNotInstalled ->
-            CenteredMessage("Provider missing", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.provider_missing), onRetry = onRetry)
 
         SyllableNamingUiState.Empty ->
-            CenteredMessage("Empty", onRetry = onRetry)
+            CenteredMessage(stringResource(R.string.empty), onRetry = onRetry)
 
         is SyllableNamingUiState.Error ->
             CenteredMessage(uiState.message, onRetry = onRetry)
