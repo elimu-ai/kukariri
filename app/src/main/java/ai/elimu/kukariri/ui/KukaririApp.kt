@@ -3,6 +3,7 @@ package ai.elimu.kukariri.ui
 import ai.elimu.kukariri.AdditionViewModel
 import ai.elimu.kukariri.FamiliarWordsViewModel
 import ai.elimu.kukariri.LetterSoundsViewModel
+import ai.elimu.kukariri.NonwordReadingViewModel
 import ai.elimu.kukariri.NumberIdentificationViewModel
 import ai.elimu.kukariri.OneToOneCorrespondenceViewModel
 import ai.elimu.kukariri.OralCountingViewModel
@@ -54,6 +55,7 @@ fun KukaririApp(
     phonemicAwarenessViewModel: PhonemicAwarenessViewModel,
     letterSoundsViewModel: LetterSoundsViewModel,
     syllableNamingViewModel: SyllableNamingViewModel,
+    nonwordReadingViewModel: NonwordReadingViewModel,
     familiarWordsViewModel: FamiliarWordsViewModel,
     oralCountingViewModel: OralCountingViewModel,
     oneToOneCorrespondenceViewModel: OneToOneCorrespondenceViewModel,
@@ -130,6 +132,7 @@ fun KukaririApp(
                         PhonemicAwarenessScreen(phonemicAwarenessViewModel)
                     Skill.LETTER_IDENTIFICATION -> LetterSoundsScreen(letterSoundsViewModel)
                     Skill.SYLLABLE_NAMING -> SyllableNamingScreen(syllableNamingViewModel)
+                    Skill.NONWORD_READING -> NonwordReadingScreen(nonwordReadingViewModel)
                     Skill.FAMILIAR_WORD_READING -> FamiliarWordsScreen(familiarWordsViewModel)
                     Skill.ORAL_COUNTING -> OralCountingScreen(oralCountingViewModel)
                     Skill.ONE_TO_ONE_CORRESPONDENCE ->
