@@ -32,6 +32,7 @@ Select a skill in the navigation drawer to see the student's mastery of it:
 | Skill | Items listed | Assessment events |
 | --- | --- | --- |
 | [`ORAL_COUNTING`](https://github.com/elimu-ai/wiki/blob/main/numeracy-skills/ORAL_COUNTING.md) | Counting from 1 to x, where x is 2–20 | Numeracy assessment events with number values `1,2,…,x` |
+| [`NUMBER_IDENTIFICATION`](https://github.com/elimu-ai/wiki/blob/main/numeracy-skills/NUMBER_IDENTIFICATION.md) | Numbers 0–20 | Numeracy assessment events with number values `x` |
 
 > [!NOTE]
 > The mastery of a range of numbers is only updated by `ORAL_COUNTING` assessment events that the

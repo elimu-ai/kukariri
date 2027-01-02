@@ -9,6 +9,7 @@
     <string name="skill_familiar_word_reading">🔤 การอ่านคำที่คุ้นเคย</string>
     <string name="skill_oral_counting">🔢 การนับเลขปากเปล่า</string>
     <string name="skill_one_to_one_correspondence">🧮 การจับคู่หนึ่งต่อหนึ่ง</string>
+    <string name="skill_number_identification">#️⃣ การระบุตัวเลข</string>
     <string name="skill_addition">➕ การบวก</string>
     <string name="open_navigation_drawer">เปิดเมนูนำทาง</string>
     <string name="column_word">คำ</string>

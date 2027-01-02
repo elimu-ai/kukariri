@@ -25,6 +25,7 @@ class MainActivity : ComponentActivity() {
     private val familiarWordsViewModel: FamiliarWordsViewModel by viewModels()
     private val oralCountingViewModel: OralCountingViewModel by viewModels()
     private val oneToOneCorrespondenceViewModel: OneToOneCorrespondenceViewModel by viewModels()
+    private val numberIdentificationViewModel: NumberIdentificationViewModel by viewModels()
     private val additionViewModel: AdditionViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +48,7 @@ class MainActivity : ComponentActivity() {
                     familiarWordsViewModel,
                     oralCountingViewModel,
                     oneToOneCorrespondenceViewModel,
+                    numberIdentificationViewModel,
                     additionViewModel
                 )
             }
@@ -63,6 +65,7 @@ class MainActivity : ComponentActivity() {
         familiarWordsViewModel.load()
         oralCountingViewModel.load()
         oneToOneCorrespondenceViewModel.load()
+        numberIdentificationViewModel.load()
         additionViewModel.load()
     }
 
