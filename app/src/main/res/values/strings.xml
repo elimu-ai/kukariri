@@ -6,6 +6,7 @@
     <string name="skill_phonemic_awareness">🎼 Phonemic awareness</string>
     <string name="skill_letter_identification">🔡 Letter identification</string>
     <string name="skill_syllable_naming">🧩 Syllable naming</string>
+    <string name="skill_nonword_reading">👽 Nonword reading</string>
     <string name="skill_familiar_word_reading">🔤 Familiar word reading</string>
     <string name="skill_oral_counting">🔢 Oral counting</string>
     <string name="skill_one_to_one_correspondence">🧮 One-to-one correspondence</string>
@@ -15,6 +16,7 @@
     <string name="column_word">Word</string>
     <string name="column_sound">Sound</string>
     <string name="column_syllable">Syllable</string>
+    <string name="column_nonword">Nonword</string>
     <string name="column_numbers">Numbers</string>
     <string name="column_objects">Objects</string>
     <string name="column_addition">Addition</string>

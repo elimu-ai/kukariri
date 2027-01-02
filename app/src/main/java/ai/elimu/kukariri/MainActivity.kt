@@ -22,6 +22,7 @@ class MainActivity : ComponentActivity() {
     private val phonemicAwarenessViewModel: PhonemicAwarenessViewModel by viewModels()
     private val letterSoundsViewModel: LetterSoundsViewModel by viewModels()
     private val syllableNamingViewModel: SyllableNamingViewModel by viewModels()
+    private val nonwordReadingViewModel: NonwordReadingViewModel by viewModels()
     private val familiarWordsViewModel: FamiliarWordsViewModel by viewModels()
     private val oralCountingViewModel: OralCountingViewModel by viewModels()
     private val oneToOneCorrespondenceViewModel: OneToOneCorrespondenceViewModel by viewModels()
@@ -45,6 +46,7 @@ class MainActivity : ComponentActivity() {
                     phonemicAwarenessViewModel,
                     letterSoundsViewModel,
                     syllableNamingViewModel,
+                    nonwordReadingViewModel,
                     familiarWordsViewModel,
                     oralCountingViewModel,
                     oneToOneCorrespondenceViewModel,
