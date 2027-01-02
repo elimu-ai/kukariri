@@ -8,12 +8,14 @@
     <string name="skill_syllable_naming">🧩 Pagbasa ng pantig</string>
     <string name="skill_familiar_word_reading">🔤 Pagbasa ng pamilyar na salita</string>
     <string name="skill_oral_counting">🔢 Pasalitang pagbibilang</string>
+    <string name="skill_one_to_one_correspondence">🧮 Isa-sa-isang pagtutugma</string>
     <string name="skill_addition">➕ Pagdaragdag</string>
     <string name="open_navigation_drawer">Buksan ang navigation drawer</string>
     <string name="column_word">Salita</string>
     <string name="column_sound">Tunog</string>
     <string name="column_syllable">Pantig</string>
     <string name="column_numbers">Mga numero</string>
+    <string name="column_objects">Mga bagay</string>
     <string name="column_addition">Pagdaragdag</string>
     <string name="column_letter_sound">Titik-tunog</string>
     <string name="column_mastery">Kahusayan</string>
