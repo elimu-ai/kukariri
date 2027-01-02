@@ -3,6 +3,7 @@ package ai.elimu.kukariri.ui
 import ai.elimu.kukariri.AdditionViewModel
 import ai.elimu.kukariri.FamiliarWordsViewModel
 import ai.elimu.kukariri.LetterSoundsViewModel
+import ai.elimu.kukariri.OneToOneCorrespondenceViewModel
 import ai.elimu.kukariri.OralCountingViewModel
 import ai.elimu.kukariri.PhonemicAwarenessViewModel
 import ai.elimu.kukariri.R
@@ -54,6 +55,7 @@ fun KukaririApp(
     syllableNamingViewModel: SyllableNamingViewModel,
     familiarWordsViewModel: FamiliarWordsViewModel,
     oralCountingViewModel: OralCountingViewModel,
+    oneToOneCorrespondenceViewModel: OneToOneCorrespondenceViewModel,
     additionViewModel: AdditionViewModel
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -128,6 +130,8 @@ fun KukaririApp(
                     Skill.SYLLABLE_NAMING -> SyllableNamingScreen(syllableNamingViewModel)
                     Skill.FAMILIAR_WORD_READING -> FamiliarWordsScreen(familiarWordsViewModel)
                     Skill.ORAL_COUNTING -> OralCountingScreen(oralCountingViewModel)
+                    Skill.ONE_TO_ONE_CORRESPONDENCE ->
+                        OneToOneCorrespondenceScreen(oneToOneCorrespondenceViewModel)
                     Skill.ADDITION -> AdditionScreen(additionViewModel)
                 }
             }
